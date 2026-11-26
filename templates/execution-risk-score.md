@@ -56,5 +56,5 @@ ERS weights should be calibrated, not guessed. A small change in weights can mat
 MRM should run sensitivity analysis against historical and synthetic cases before approving ERS weights. The calibration objective is not to minimize escalations. It is to route the right cases to the right level of oversight.
 
 3. **Dynamic Routing:**
-   * If the ERS falls below a strict regulatory threshold, the transaction moves directly to automated tool processing.
+   * If the ERS falls below the bank's auto-execution threshold, the transaction moves directly to automated tool processing.
    * If the ERS violates a safety limit or registers as a novel, unmapped planning sequence, the execution is instantly paused, and the complete session token state is routed onto a human risk officer's validation queue.
