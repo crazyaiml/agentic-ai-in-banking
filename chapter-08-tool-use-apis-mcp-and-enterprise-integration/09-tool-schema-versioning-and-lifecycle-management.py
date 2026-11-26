@@ -5,6 +5,8 @@
 
 from typing import Literal
 
+from pydantic import BaseModel, ConfigDict, Field
+
 class TransferPaymentV2Request(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

@@ -3,6 +3,10 @@
 # Illustrative code: simplified to show a pattern, not production-ready.
 # https://github.com/crazyaiml/agentic-ai-in-banking
 
+from minimal_enterprise_mcp_server_scaffold import *  # noqa: F403 (listing 02, copied as minimal_enterprise_mcp_server_scaffold.py)
+
+# Builds on the MCP tool server scaffold above (OperationalContext).
+# initiate_graph_job() and poll_graph_job() stand for the graph service's asynchronous job API.
 from typing import Generator, Any
 import time
 

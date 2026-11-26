@@ -3,6 +3,10 @@
 # Illustrative code: simplified to show a pattern, not production-ready.
 # https://github.com/crazyaiml/agentic-ai-in-banking
 
+from minimal_enterprise_mcp_server_scaffold import *  # noqa: F403 (listing 02, copied as minimal_enterprise_mcp_server_scaffold.py)
+
+# Builds on the MCP tool server scaffold above (BalanceLookupRequest, OperationalContext, ToolResponse).
+
 def legacy_wire_status_adapter(validated_request: BalanceLookupRequest, context: OperationalContext) -> ToolResponse:
     # Agent sees only a typed tool. The adapter handles legacy XML/SOAP details.
     soap_body = f"""

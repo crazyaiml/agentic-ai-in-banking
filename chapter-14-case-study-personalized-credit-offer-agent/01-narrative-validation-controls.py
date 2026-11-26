@@ -5,11 +5,13 @@
 
 # Minimal narrative validation scaffold for a Personalized Credit Offer Agent.
 # ILLUSTRATIVE ONLY: substring matching is not an adequate standalone control for
-# protected attributes or proxies (it misses paraphrases and flags innocent words).
+# protected attributes or proxies (it misses paraphrases; matching whole words only
+# avoids flagging innocent words such as "manage" or "percentage" for "age").
 # In production, this should be backed by approved dictionaries, policy metadata,
 # citation validators, classifier-based detection, and compliance-owned language rules.
 # It applies to offer narratives, never to required adverse action notices.
 
+import re
 from dataclasses import dataclass
 from typing import List, Dict
 
@@ -47,13 +49,16 @@ def validate_credit_offer_narrative(
     fixes: List[str] = []
     lowered = narrative_text.lower()
 
+    def mentions(term: str) -> bool:
+        return re.search(rf"(?<![a-z]){re.escape(term)}(?![a-z])", lowered) is not None
+
     for term in PROTECTED_OR_PROXY_TERMS:
-        if term in lowered:
+        if mentions(term):
             violations.append(f"Protected/proxy term detected: {term}")
             fixes.append("Remove protected or proxy attribute references from customer narrative.")
 
     for term in ALARMING_CUSTOMER_TERMS:
-        if term in lowered:
+        if mentions(term):
             violations.append(f"Customer-alarming regulatory term detected: {term}")
             fixes.append("Replace internal risk/compliance language with approved customer-safe wording.")
 

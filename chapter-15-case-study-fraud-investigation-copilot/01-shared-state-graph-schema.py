@@ -132,6 +132,7 @@ class ThreadSafeFraudCaseState:
 
     def rollback_to_version(self, version_id: int, actor: str, reason: str) -> None:
         with self._lock:
+            self._ensure_mutable()      # an abandoned case stays frozen; rollback must not reopen it
             matching = [version for version in self._history if version.version_id == version_id]
             if not matching:
                 raise ValueError(f"Unknown state version: {version_id}")

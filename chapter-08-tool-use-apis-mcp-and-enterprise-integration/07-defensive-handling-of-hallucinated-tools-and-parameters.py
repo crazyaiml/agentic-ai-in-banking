@@ -3,8 +3,15 @@
 # Illustrative code: simplified to show a pattern, not production-ready.
 # https://github.com/crazyaiml/agentic-ai-in-banking
 
+from minimal_enterprise_mcp_server_scaffold import *  # noqa: F403 (listing 02, copied as minimal_enterprise_mcp_server_scaffold.py)
+
+# Builds on the MCP tool server scaffold above (TOOL_REGISTRY, ToolResponse).
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+# Every registered schema is declared this way (the scaffold's BalanceLookupRequest included),
+# so the registry lookup below rejects invented parameters such as "bypass_consent".
 class StrictBalanceLookupRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

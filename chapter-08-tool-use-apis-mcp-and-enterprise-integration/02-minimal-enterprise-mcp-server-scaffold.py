@@ -8,7 +8,7 @@
 
 from enum import Enum
 from typing import Any, Callable, Dict, Optional
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 class ToolRisk(str, Enum):
     READ_ONLY = "READ_ONLY"
@@ -31,9 +31,13 @@ class ToolResponse(BaseModel):
     cost_units_used: int = 0
 
 class BalanceLookupRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")      # an invented parameter is an error, not ignored
+
     account_id: str = Field(..., min_length=8, max_length=18)
 
 class PaymentTransferRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     source_account: str = Field(..., min_length=8, max_length=18)
     destination_account: str = Field(..., min_length=8, max_length=18)
     amount: float = Field(..., gt=0, le=10000)
@@ -48,8 +52,7 @@ class ToolDefinition(BaseModel):
     estimated_cost_units: int
     handler: Callable[[BaseModel, OperationalContext], ToolResponse]
 
-    class Config:
-        arbitrary_types_allowed = True
+    model_config = ConfigDict(arbitrary_types_allowed=True)
 
 def lookup_balance(payload: BaseModel, context: OperationalContext) -> ToolResponse:
     request = BalanceLookupRequest.model_validate(payload)

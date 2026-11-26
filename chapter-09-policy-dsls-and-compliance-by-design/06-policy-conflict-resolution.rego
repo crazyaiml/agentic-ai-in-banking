@@ -5,16 +5,18 @@
 
 package banking.conflict_detection
 
+import rego.v1
+
 import data.banking.fair_lending
 import data.banking.internal_risk
 
 # A conflict exists when the two policy modules disagree on the same intent.
-policy_conflict {
+policy_conflict if {
   fair_lending.allow == false
   internal_risk.allow == true
 }
 
-policy_conflict {
+policy_conflict if {
   fair_lending.allow == true
   internal_risk.allow == false
 }
@@ -24,6 +26,6 @@ conflict_event := {
   "conflicting_packages": ["banking.fair_lending", "banking.internal_risk"],
   "resolution": "BLOCK_AND_ESCALATE",
   "routing": "policy_governance_team",
-} {
+} if {
   policy_conflict
 }

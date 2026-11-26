@@ -32,7 +32,23 @@ Code and templates that accompany the book *Agentic AI in Banking: Production Ar
 
 The listings show architectural patterns: schema enforcement at the tool boundary, policy-as-code, orchestration guards, audit records, evaluation harnesses. They are deliberately small and leave out what a production system needs: authentication, secrets management, error handling, persistence, monitoring, and your institution's own controls. The book explains the simplifications next to each listing.
 
-Python listings target Python 3.11+. Some need `pydantic` (v2); the Rego policies target Open Policy Agent with the `rego.v1` syntax where they use it. Listings that are conceptual sketches (for example the LangGraph-style scaffolds) say so in their opening comment.
+Python listings target Python 3.11+; some need `pydantic` v2 (`pip install pydantic`). Each file runs on its own from its folder. A listing that extends an earlier one (in Chapter 8, the MCP tool server scaffold) imports it from a copy beside it. Listings that are conceptual sketches (for example the LangGraph-style scaffolds) say so in their opening comment.
+
+The Chapter 16 readiness validator takes a deployment manifest; two samples are included:
+
+```bash
+cd chapter-16-production-readiness-checklist
+python 01-implementation-blueprint-the-deployment-validation-runner.py deployment-manifest.example.json   # authorized
+python 01-implementation-blueprint-the-deployment-validation-runner.py deployment-manifest.failing.json   # rejected
+```
+
+`tests/` checks that every Python listing does what the book says it does (valid input passes, each control blocks what it should, at and just past its limit): `pip install pydantic pytest && pytest tests/`.
+
+The Rego policies use OPA 1.0 syntax with `import rego.v1`, so they run on Open Policy Agent 0.59 or later. Run the Chapter 9 policy's unit tests with:
+
+```bash
+opa test chapter-09-policy-dsls-and-compliance-by-design/01-*.rego chapter-09-policy-dsls-and-compliance-by-design/04-*.rego
+```
 
 ## Disclaimer
 

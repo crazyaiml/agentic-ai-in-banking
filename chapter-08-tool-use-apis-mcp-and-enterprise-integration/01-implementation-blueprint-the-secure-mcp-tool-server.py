@@ -41,9 +41,9 @@ def process_mcp_tool_invocation(raw_agent_input: Dict[str, Any], operational_con
         # Step 1: Force structural and boundary validation
         validated_payload = SecurePaymentTransferSchema(**raw_agent_input)
         
-        # Step 2: Enforce session scoping security boundaries
-        active_customer_id = operational_context.get("authenticated_customer_id")
-        if validated_payload.source_account != active_customer_id:
+        # Step 2: Enforce session scoping: the source must be an account this customer may debit
+        allowed_accounts = operational_context.get("authorized_account_ids", set())
+        if validated_payload.source_account not in allowed_accounts:
             return {
                 "is_error": True,
                 "content": "SECURITY_VIOLATION: Agent attempted to move funds from an unassigned account context."

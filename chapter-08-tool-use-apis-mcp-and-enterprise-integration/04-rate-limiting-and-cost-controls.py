@@ -3,8 +3,12 @@
 # Illustrative code: simplified to show a pattern, not production-ready.
 # https://github.com/crazyaiml/agentic-ai-in-banking
 
+from minimal_enterprise_mcp_server_scaffold import *  # noqa: F403 (listing 02, copied as minimal_enterprise_mcp_server_scaffold.py)
+
+# Builds on the MCP tool server scaffold above (OperationalContext, ToolDefinition, ToolResponse).
 from collections import defaultdict
 from time import time
+from typing import Any
 
 SESSION_TOOL_HISTORY: dict[str, list[tuple[float, str, str]]] = defaultdict(list)
 
@@ -36,5 +40,5 @@ def pre_execution_budget_check(
     if context.token_budget_remaining < tool.estimated_cost_units:
         return ToolResponse(is_error=True, content="COST_LIMIT_EXCEEDED: request exceeds remaining session budget")
 
-    history.append((now, tool_name, fingerprint))
+    recent_history.append((now, tool_name, fingerprint))
     return None

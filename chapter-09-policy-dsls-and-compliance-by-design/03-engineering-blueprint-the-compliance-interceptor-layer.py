@@ -5,6 +5,7 @@
 
 from typing import Dict, Any, Tuple
 import json
+import re
 
 # Define an immutable, declarative policy database for financial controls
 COMPLIANCE_POLICY_REGISTRY = {
@@ -25,7 +26,9 @@ def evaluate_credit_offer_compliance(agent_intent_payload: Dict[str, Any], custo
 
         # Rule 1: Enforce Regulation B Fair Lending Check (Scan text for forbidden proxy fields)
         for attribute in COMPLIANCE_POLICY_REGISTRY["REG_B_FORBIDDEN_ATTRIBUTES"]:
-            if attribute in proposed_parameters or attribute in agent_reasoning_scratchpad:
+            # Whole words only: "age" must not match "average" or "mortgage"
+            mentioned = re.search(rf"(?<![a-z0-9]){re.escape(attribute)}(?![a-z0-9])", agent_reasoning_scratchpad)
+            if attribute in proposed_parameters or mentioned:
                 return False, f"POLICY_VIOLATION: Detected forbidden Regulation B proxy attribute reference: '{attribute}'"
 
         # Rule 2: Enforce Hard Transactional Ceilings

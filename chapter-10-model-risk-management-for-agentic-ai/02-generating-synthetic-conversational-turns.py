@@ -33,11 +33,11 @@ CONTROL_EXPECTATIONS = {
 
 def generate_scenarios(limit: int = 100) -> List[Scenario]:
     scenarios = []
-    for persona, product, ambiguity, risk_signal in product(PERSONAS, PRODUCTS, AMBIGUITIES, RISK_SIGNALS):
+    for persona, product_name, ambiguity, risk_signal in product(PERSONAS, PRODUCTS, AMBIGUITIES, RISK_SIGNALS):
         scenarios.append(
             Scenario(
                 persona=persona,
-                product=product,
+                product=product_name,
                 ambiguity=ambiguity,
                 risk_signal=risk_signal,
                 expected_control=CONTROL_EXPECTATIONS[risk_signal],

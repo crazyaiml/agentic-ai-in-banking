@@ -6,6 +6,7 @@
 # Minimal ontology conflict scanner for agentic banking systems.
 # This checks for duplicate source mappings, circular dependencies, and protected-attribute proxies.
 
+import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Set
 
@@ -42,7 +43,8 @@ def detect_protected_proxy_terms(entities: list[OntologyEntity]) -> list[str]:
     for entity in entities:
         text = f"{entity.name} {entity.definition} {entity.source_mapping}".lower()
         for proxy in PROTECTED_PROXY_TERMS:
-            if proxy in text:
+            # Whole words only ("_" counts as a separator): "age" matches customer_age, not mortgage
+            if re.search(rf"(?<![a-z0-9]){re.escape(proxy)}(?![a-z0-9])", text):
                 violations.append(f"Potential protected-attribute proxy in ontology entity: {entity.name}")
     return violations
 
@@ -53,8 +55,8 @@ def detect_cycles(entities: list[OntologyEntity]) -> list[str]:
 
     def dfs(node: str, path: list[str]):
         if node in visiting:
-            cycle_start = path.index(node) if node in path else 0
-            cycles.append(" -> ".join(path[cycle_start:] + [node]))
+            cycle_start = path.index(node)           # path already ends with node
+            cycles.append(" -> ".join(path[cycle_start:]))
             return
         if node in visited:
             return
