@@ -1,0 +1,10 @@
+{
+  "thought": "The user wants to reverse a fee from yesterday. I need to look up their active account profile and review recent transaction charges to locate a $35 fee.",
+  "tool_call": {
+    "name": "get_customer_fees",
+    "parameters": {
+      "account_id": "ACT-99210",
+      "lookback_days": 2
+    }
+  }
+}

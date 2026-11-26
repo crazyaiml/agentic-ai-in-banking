@@ -1,0 +1,19 @@
+{
+  "decision": "BLOCKED_BY_POLICY",
+  "policy_bundle_id": "pcoa_reg_b_credit_offer_v1.3.0",
+  "violations": [
+    {
+      "code": "LIMIT_EXCEEDS_RISK_CAPACITY",
+      "message": "Proposed credit limit exceeds risk engine maximum eligibility.",
+      "field": "proposed_credit_limit",
+      "proposed_value": 50000.00,
+      "allowed_maximum": 45000.00,
+      "remediation": "Regenerate offer with limit <= 45000.00 or route to underwriter exception review."
+    }
+  ],
+  "allowed_next_actions": [
+    "RESYNTHESIZE_WITH_POLICY_LIMITS",
+    "ROUTE_TO_HUMAN_UNDERWRITER",
+    "CANCEL_OFFER_GENERATION"
+  ]
+}

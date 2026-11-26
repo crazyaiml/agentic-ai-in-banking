@@ -1,0 +1,34 @@
+{
+  "sar_case_id": "FIC-2026-0617-889",
+  "subject_information": {
+    "customer_id": "CUST-8071",
+    "legal_name_ref": "evidence://kyc/CUST-8071/legal-name",
+    "address_ref": "evidence://kyc/CUST-8071/address",
+    "tin_ref": "masked-token://TIN/abc123"
+  },
+  "activity_information": {
+    "date_range_start": "2026-04-18",
+    "date_range_end": "2026-06-17",
+    "total_amount": 98500.00,
+    "instrument_types": ["ACH", "WIRE"],
+    "suspicious_activity_categories": ["STRUCTURING", "LAYERING"]
+  },
+  "basis_for_suspicion": [
+    {
+      "claim": "Multiple deposits were structured below reporting thresholds across a 60-day period.",
+      "evidence_uri": "evidence://ledger/DDA-99120/window-60d",
+      "typology_ref": "typology://aml/structuring"
+    },
+    {
+      "claim": "Two counterparties share a beneficial owner through an offshore entity.",
+      "evidence_uri": "evidence://graph/FIC-2026-0617-889/entity-map",
+      "typology_ref": "typology://aml/layering"
+    }
+  ],
+  "filing_control": {
+    "prepared_by_agent": true,
+    "requires_human_filing_approval": true,
+    "customer_notification_allowed": false,
+    "external_communication_blocked": true
+  }
+}

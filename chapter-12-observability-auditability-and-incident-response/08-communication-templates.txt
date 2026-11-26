@@ -1,0 +1,3 @@
+Subject: Preliminary Notification of Technology Control Incident
+
+We are providing preliminary notice of an incident involving an automated decision-support workflow. The institution has contained the affected workflow, preserved relevant audit evidence, initiated impact assessment, and paused related automated actions pending review. A supplemental update will be provided after root-cause analysis and customer-impact assessment are complete.

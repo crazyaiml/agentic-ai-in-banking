@@ -1,0 +1,72 @@
+{
+  "trace_id": "TRACE-2026-06-18-000001",
+  "session_id": "SES-2026-8891A",
+  "agent_class_id": "personalized_credit_offer_agent_v4",
+  "workflow_id": "PCOA_CREDIT_LINE_INCREASE_REVIEW",
+  "event_sequence": 42,
+  "event_timestamp_utc": "2026-06-18T15:21:44.213Z",
+  "actor": {
+    "authenticated_user_id": "USER-1842",
+    "customer_scope": "CUST-8071",
+    "role": "relationship_manager",
+    "channel": "internal_portal"
+  },
+  "input": {
+    "masked_prompt_hash": "sha256:2a1c...99f",
+    "masked_prompt_ref": "s3://agent-traces/2026/06/18/trace-000001/input.zstd.enc",
+    "pii_tokens_present": true
+  },
+  "retrieval": {
+    "evidence_uris": [
+      "evidence://policy/commercial-lending/v4#section-7.2",
+      "evidence://credit/profile/CUST-8071",
+      "evidence://crm/CUST-8071/case-notes"
+    ],
+    "source_hashes": ["sha256:8b4a...31f", "sha256:77ac...900"],
+    "retrieval_score_min": 0.82,
+    "retrieval_score_max": 0.94
+  },
+  "model_runtime": {
+    "provider": "approved_model_gateway",
+    "model_id": "frontier-model-x",
+    "model_version": "2026-06-01",
+    "temperature": 0.0,
+    "prompt_template_version": "pcoa_credit_offer_prompt_v1.4.2"
+  },
+  "agent_intent": {
+    "proposed_action": "credit_line_increase_offer",
+    "tool_name": "submit_credit_offer",
+    "parameters_hash": "sha256:aa90...812",
+    "execution_risk_score": 0.60,
+    "requires_human_approval": true
+  },
+  "policy": {
+    "policy_bundle_id": "pcoa_reg_b_credit_offer_v1.3.0",
+    "decision": "BLOCK_PENDING_APPROVAL",
+    "violations": [],
+    "approval_token": null
+  },
+  "tool_execution": {
+    "tool_invoked": false,
+    "tool_status": "NOT_EXECUTED_POLICY_HOLD",
+    "api_response_code": null,
+    "idempotency_key": "idem-20260618-000001"
+  },
+  "observability": {
+    "loop_score": 0.0,
+    "semantic_drift_score": 0.08,
+    "duplicate_tool_count": 0,
+    "latency_ms": 412,
+    "trace_sample_mode": "FULL"
+  },
+  "terminal_state": {
+    "status": "AWAITING_HUMAN_APPROVAL",
+    "incident_id": null,
+    "final_output_hash": "sha256:bb17...44c"
+  },
+  "integrity": {
+    "previous_event_hash": "sha256:0011...abc",
+    "current_event_hash": "sha256:9a3f...8e1",
+    "signature": "kms-signature:94ab...ff0"
+  }
+}

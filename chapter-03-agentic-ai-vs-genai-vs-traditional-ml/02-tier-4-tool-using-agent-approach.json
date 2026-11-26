@@ -1,0 +1,7 @@
+{
+  "observation": {
+    "transactions": [
+      {"id": "TXN-771", "date": "2026-06-16", "description": "OVERDRAFT FEE", "amount": 35.00, "status": "POSTED"}
+    ]
+  }
+}

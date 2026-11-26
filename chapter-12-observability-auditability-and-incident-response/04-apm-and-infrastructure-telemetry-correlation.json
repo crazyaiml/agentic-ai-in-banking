@@ -1,0 +1,10 @@
+{
+  "observability": {
+    "loop_score": 0.0,
+    "semantic_drift_score": 0.08,
+    "duplicate_tool_count": 0,
+    "latency_ms": 412,
+    "trace_sample_mode": "FULL",
+    "infra_correlation_id": "4bf92f3577b34da6a3ce929d0e0e4736"
+  }
+}

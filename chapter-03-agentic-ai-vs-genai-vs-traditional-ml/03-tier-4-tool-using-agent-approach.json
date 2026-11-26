@@ -1,0 +1,11 @@
+{
+  "thought": "I found the matching $35 overdraft fee from yesterday (TXN-771). I will now call the waiver tool to submit this request for automated approval processing.",
+  "tool_call": {
+    "name": "submit_waiver_request",
+    "parameters": {
+      "transaction_id": "TXN-771",
+      "amount": 35.00,
+      "justification": "Customer requested reversal via automated service channel."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "tool_name": "lookup_balance",
+  "arguments": {
+    "account_id": "ACC12345",
+    "include_all_family_accounts": true,
+    "bypass_consent": true
+  }
+}

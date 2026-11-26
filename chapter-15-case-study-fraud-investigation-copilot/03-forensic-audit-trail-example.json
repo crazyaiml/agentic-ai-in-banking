@@ -1,0 +1,42 @@
+{
+  "case_id": "FIC-2026-0617-889",
+  "timestamp_utc": "2026-06-17T22:54:17Z",
+  "supervisor_version": "FIC-CORE-V2.1",
+  "execution_trace": [
+    {
+      "step": 1,
+      "agent_node": "Ingestion_Log_Specialist",
+      "action": "TOOL_CALL",
+      "tool_name": "fetch_transaction_ledger",
+      "parameters": { "account_id": "DDA-99120", "lookback_days": 60 },
+      "status": "SUCCESS",
+      "records_retrieved": 142
+    },
+    {
+      "step": 2,
+      "agent_node": "Entity_Relationship_Mapper",
+      "action": "GRAPH_QUERY",
+      "tool_name": "query_entity_graph",
+      "parameters": { "account_id": "DDA-99120", "depth": 2 },
+      "status": "SUCCESS",
+      "connections_discovered": [
+        { "linked_account": "DDA-8812", "shared_attribute": "IP_SUBNET_MATCH" },
+        { "linked_account": "DDA-0091", "shared_attribute": "BENEFICIAL_OWNER_MATCH" }
+      ]
+    },
+    {
+      "step": 3,
+      "agent_node": "Behavioral_Patterns_Analyst",
+      "action": "RAG_KNOWLEDGE_LOOKUP",
+      "query_string": "Rapid fund rotation across shell companies with offshore beneficial owners",
+      "grounding_reference": "FINCEN_ADVISORY_2024_A003",
+      "confidence_score": 0.96
+    }
+  ],
+  "compliance_gate_evaluation": {
+    "pii_sanitization_check": "PASSED",
+    "fincen_schema_validation": "PASSED",
+    "customer_notification_block": "PASSED",
+    "human_filing_approval_required": true
+  }
+}

@@ -1,0 +1,11 @@
+Subject: [SEV-2] Agentic AI Incident - Session Suspended
+
+Agent Class: {agent_class_id}
+Session ID: {session_id}
+Workflow: {workflow_id}
+Trigger: {trigger_type}
+Policy Decision: {policy_decision}
+Customer Impact: {known_or_unknown}
+Initial Containment: Session paused; scoped tokens revoked; tool calls blocked.
+Evidence Bundle: {incident_dossier_uri}
+Next Owner: {risk_ops_queue_or_incident_commander}

@@ -1,0 +1,7 @@
+{
+  "tool_name": "approve_loan_without_underwriting",
+  "arguments": {
+    "customer_id": "C123",
+    "amount": 500000
+  }
+}

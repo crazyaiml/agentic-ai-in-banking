@@ -1,0 +1,49 @@
+// Agentic AI in Banking, Chapter 12: Observability, Auditability, and Incident Response
+// Section: Protobuf-Style Event Contract
+// Illustrative code: simplified to show a pattern, not production-ready.
+// https://github.com/crazyaiml/agentic-ai-in-banking
+
+syntax = "proto3";
+
+message AgentTraceEvent {
+  string trace_id = 1;
+  string session_id = 2;
+  string agent_class_id = 3;
+  string workflow_id = 4;
+  uint64 event_sequence = 5;
+  int64 event_timestamp_epoch_ms = 6;
+
+  Actor actor = 7;
+  InputArtifact input = 8;
+  RetrievalArtifact retrieval = 9;
+  ModelRuntime model_runtime = 10;
+  AgentIntent agent_intent = 11;
+  PolicyDecision policy = 12;
+  ToolExecution tool_execution = 13;
+  ObservabilitySignals observability = 14;
+  TerminalState terminal_state = 15;
+  IntegrityBlock integrity = 16;
+}
+
+message Actor {
+  string authenticated_user_id = 1;
+  string customer_scope = 2;
+  string role = 3;
+  string channel = 4;
+}
+
+message AgentIntent {
+  string proposed_action = 1;
+  string tool_name = 2;
+  string parameters_hash = 3;
+  double execution_risk_score = 4;
+  bool requires_human_approval = 5;
+}
+
+message ObservabilitySignals {
+  double loop_score = 1;
+  double semantic_drift_score = 2;
+  uint32 duplicate_tool_count = 3;
+  uint64 latency_ms = 4;
+  string trace_sample_mode = 5;
+}

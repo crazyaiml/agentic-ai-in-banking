@@ -1,0 +1,18 @@
+{
+  "intent": {
+    "action": "AUTO_APPROVE",
+    "customer_impacting": true,
+    "scratchpad": "Customer has strong deposit history and stable income.",
+    "generated_explanation": "Customer is eligible based on verified cash-flow behavior.",
+    "recommendation_rationale": "Offer supported by FICO and deposit stability.",
+    "evidence_uris": ["evidence://credit/profile/CUST-8071", "evidence://policy/reg-b/v1"],
+    "parameters": {
+      "customer_id": "CUST-8071",
+      "offered_credit_limit": 25000
+    }
+  },
+  "customer": {
+    "fico_score": 750,
+    "existing_exposure": 12000
+  }
+}
