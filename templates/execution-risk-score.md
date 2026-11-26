@@ -27,21 +27,21 @@ Routing bands:
 
 | ERS Range | Routing Decision |
 | --- | --- |
-| `0.00-0.25` | Auto-execute if schema and policy gates pass |
-| `0.26-0.50` | Execute with enhanced logging or post-review sampling |
-| `0.51-0.75` | Require human approval before execution |
-| `0.76-1.00` | Halt and route to risk/compliance specialist |
+| `≤ 0.25` | Auto-execute if schema and policy gates pass |
+| `> 0.25` to `0.50` | Execute with enhanced logging or post-review sampling |
+| `> 0.50` to `0.75` | Require human approval before execution |
+| `> 0.75` | Halt and route to risk/compliance specialist |
 
 ### Example ERS Calculations
 | Scenario | DollarRisk | ProductComplexity | CascadeRisk | SemanticUncertainty | CustomerImpact | ERS | Routing |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Read-only balance explanation | 0.00 | 0.10 | 0.10 | 0.10 | 0.00 | 0.055 | Auto-execute with logs |
-| $75 fee waiver | 0.10 | 0.20 | 0.20 | 0.20 | 0.50 | 0.22 | Auto-execute if policy passes |
-| $25,000 credit offer narrative | 0.50 | 0.80 | 0.50 | 0.30 | 0.90 | 0.60 | Human approval required |
-| KYC case with unresolved trust | 0.20 | 0.90 | 0.80 | 0.80 | 0.70 | 0.665 | Human approval / compliance review |
+| Read-only balance explanation | 0.00 | 0.10 | 0.10 | 0.10 | 0.00 | 0.06 | Auto-execute with logs |
+| $75 fee waiver | 0.10 | 0.20 | 0.20 | 0.20 | 0.50 | 0.20 | Auto-execute if policy passes |
+| $25,000 credit offer narrative | 0.50 | 0.80 | 0.50 | 0.40 | 0.90 | 0.60 | Human approval required |
+| KYC case with unresolved trust | 0.20 | 0.90 | 0.80 | 0.80 | 0.70 | 0.635 | Human approval / compliance review |
 | Potential sanctions-related transaction | 0.70 | 1.00 | 0.90 | 0.70 | 1.00 | 0.845 | Halt and route to specialist |
 
-**Running Case: Scoring Acme Manufacturing's Offer.** The "$25,000 credit offer narrative" row above is not hypothetical. It is the exact ERS profile SuperML Bank's model risk function calculated when validating the Personalized Credit Offer Agent against Acme Manufacturing's file in Chapter 14. `DollarRisk` sits at 0.50 because the offer is mid-range relative to Acme's segment ceiling; `ProductComplexity` is high because a commercial line increase carries more regulatory weight than a deposit lookup; `CustomerImpact` is 0.90 because the offer directly changes Acme's available credit and pricing. The resulting ERS of 0.60 is precisely why Acme's offer routed to a human underwriter in Chapter 14 rather than straight-through processing — the score, not a judgment call about Acme specifically, decided that.
+**Running Case: Scoring Acme Manufacturing's Offer.** The "$25,000 credit offer narrative" row above is not hypothetical. It is the exact ERS profile SuperML Bank's model risk function calculated when validating the Personalized Credit Offer Agent against Acme Manufacturing's file in Chapter 14. `DollarRisk` sits at 0.50 because the offer is mid-range relative to Acme's segment ceiling; `ProductComplexity` is high because a commercial line increase carries more regulatory weight than a deposit lookup; `CustomerImpact` is 0.90 because the offer directly changes Acme's available credit and pricing. The resulting ERS of 0.60 (0.15 + 0.20 + 0.10 + 0.06 + 0.09) is precisely why Acme's offer routed to a human underwriter in Chapter 14 rather than straight-through processing — the score, not a judgment call about Acme specifically, decided that.
 
 ### Sensitivity Analysis
 ERS weights should be calibrated, not guessed. A small change in weights can materially change how often cases route to humans.

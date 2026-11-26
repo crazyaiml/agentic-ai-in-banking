@@ -9,7 +9,7 @@ An agentic architecture can only be released to production if it satisfies an ob
 
 * **Groundedness Index:** Must score 1.0 on every case in the standard validation regression suites (a delivery target for the regression set, not evidence of a zero production error rate).
 * **Deterministic Boundary Verification:** 100% of invalid tool intents in the test suite must be blocked by the schema, identity and input-validation controls, with zero unauthorized executions. Measure separately how often the agent proposes an invalid intent (a model-quality metric with its own target) and how often valid intents are wrongly blocked (the false-block rate).
-* **Loop Containment Time:** Real-time loop detection monitors must successfully identify and shut down an active infinite loop within 3 execution cycles or 15 seconds.
+* **Loop Containment Time:** Real-time loop detection monitors must successfully identify and shut down an active infinite loop within 3 execution cycles, and always before the orchestrator's response timeout (12 seconds for high-risk workflows in Chapter 16).
 * **Human-in-the-Loop Intercept Accuracy:** 100% of simulated out-of-bounds metrics (e.g., transactions exceeding authorization thresholds) must successfully trigger a graph suspension state and route to a human case history bucket.
 * **Token Budget Caps:** The system must enforce explicit token limits per session to prevent runaway execution costs.
 

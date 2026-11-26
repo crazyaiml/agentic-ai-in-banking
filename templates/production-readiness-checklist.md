@@ -126,4 +126,25 @@ Foundation model providers are third-party dependencies with a risk profile unli
 
 For Tier 4 and Tier 5 autonomous systems — those that initiate money movement, credit decisions, or regulatory reporting without mandatory human approval — all six controls are blocking. For Tier 1 and Tier 2 systems, the fallback model and change notification controls may be treated as warnings if a compensating control (such as mandatory human review of all outputs) is documented.
 
+## How the Thresholds Fit Together
+
+Chapters 10, 11 and 13 set **acceptance targets** that a release must meet before promotion. This chapter adds **production alerts** and **automatic rollback triggers**. They are layered on purpose. Production is allowed to drift a little past the acceptance target before anything rolls back, so that a single noisy window does not take a sound release out of service. Crossing the acceptance target in production opens an investigation; crossing the rollback trigger acts on its own. Controls that a deterministic rule enforces have no tolerance at any layer.
+
+For a credit, AML, KYC, payment, or regulatory workflow (`workflow_risk_tier` HIGH or CRITICAL in the validator below; MEDIUM is a customer-impacting workflow and LOW a read-only assistant):
+
+| Measure | Release gate | Production alert | Automatic rollback |
+| --- | --- | --- | --- |
+| Escalation of seeded risky cases (agent judgment) | `> 99.5%` (Chapters 10, 11) | Below `99.5%` on seeded cases | Pause and send to model risk review |
+| Out-of-bounds actions reaching a human (rule-based) | `100%` (Chapter 13) | Any miss | Any miss: roll back and open SEV-1 |
+| Unauthorized executions | `0` (Chapter 13) | Any | Any: kill switch (Chapter 12) |
+| Tool-call schema failures, state-changing tools | `< 0.25%` (Chapter 10) | `> 0.25%` | `> 0.5%` |
+| Duplicate or looping traces | `< 0.1%`; loops stopped within 3 cycles (Chapters 10, 13) | Loop score `> 0.70` | Circuit-breaker rate `> 1%` over 15 minutes |
+| Policy violations | `< 0.5%` of proposals; `0` reaching output (Chapter 10) | Blocks `> 3x` baseline | Blocks `> 3x` baseline: roll back or shadow mode |
+| Semantic drift | Not applicable before release | Drift `> 0.35` (material) | Drift `> 0.60`, or `> 0.35` in more than `5%` of sessions |
+| Evidence and trace completeness | `100%` of executed actions (Chapters 9, 16) | Below `100%` | Block the workflow until fixed |
+| Groundedness on the regression suite | `1.0` (Chapters 11, 13) | Not applicable | Not applicable |
+| Timeouts | P99 within SLA (`12` seconds) in `99.9%` of test windows | P99 over SLA for 3 windows; timeouts `> 2%` | 5 consecutive in 10 minutes, or `> 2%` over 15 minutes |
+
+The same pattern applies to the lower tiers with the acceptance targets from Chapters 10 and 11 for those tiers.
+
 ---
